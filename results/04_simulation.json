@@ -1,0 +1,14 @@
+{
+  "retard_moyen_s": {
+    "Fixe naïf (90 s, 50/50)": 414.1,
+    "Fixe par heure × jour (hist. complet)": 324.93,
+    "Fixe par heure (historique)": 248.67,
+    "Réactif : heure précédente + RF": 109.72,
+    "Adaptatif LSTM + RF (projet)": 101.35,
+    "Oracle (débits réels)": 81.96
+  },
+  "reduction_vs_fixe_naif_%": 75.5,
+  "reduction_vs_fixe_horaire_%": 59.2,
+  "reduction_vs_fixe_horaire_jour_%": 68.8,
+  "reduction_vs_reactif_sans_lstm_%": 7.6
+}

@@ -1,0 +1,18 @@
+﻿Méthode,Métrique,Score
+CNN,Précision du comptage,88.8 %
+CNN,mAP@50 voitures,94.6 %
+CNN,mAP@50 véhicules (sans plaques),83.8 %
+CNN,mAP@50 toutes classes,81.8 %
+CNN,Images à ±1 véhicule près,75.7 %
+RNN,R² prévision H+1,97.6 %
+RNN,Précision prévision (1 − WAPE),91.0 %
+RNN,Détection engorgement (oui/non),89.3 %
+RNN,F1 classe 'engorgé',83.6 %
+RNN,Engorgement en 3 niveaux,78.7 %
+Random Forest,R² durée du cycle,97.7 %
+Random Forest,R² durée du vert,98.0 %
+Random Forest,Précision durée du vert (1 − MAPE),96.9 %
+Objectif,Réduction attente vs plan fixe horaire,59.2 %
+Objectif,Réduction attente vs plan fixe naïf,75.5 %
+Objectif,Réduction vs plan fixe heure × jour,68.8 %
+Objectif,Réduction vs réactif sans LSTM,7.6 %

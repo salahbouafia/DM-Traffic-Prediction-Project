@@ -1,0 +1,8 @@
+ultralytics
+pandas
+scikit-learn
+matplotlib
+pyyaml
+joblib
+jupyter
+torch
