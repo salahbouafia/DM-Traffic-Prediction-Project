@@ -29,3 +29,5 @@ Aucun GPU n'est nécessaire : les modèles CNN et RNN déjà entraînés sont da
 et sont réutilisés. Le Random Forest est réentraîné en quelques minutes.
 Pour tout réentraîner : mettre `RETRAIN_CNN` et `RETRAIN_RNN` à `True` (GPU conseillé).
 
+Voici notre travail publié sur Kaggle:https://www.kaggle.com/code/salahbouafia/traffic-prediction-cnn-rnn-rf#8.-Récapitulatif-des-résultats
+
