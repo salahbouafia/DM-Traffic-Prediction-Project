@@ -1,3 +1,5 @@
 .venv/
 DATA/*
 !DATA/.gitkeep
+models/rf_feux.joblib
+__pycache__/
