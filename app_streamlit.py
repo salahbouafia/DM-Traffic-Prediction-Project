@@ -196,7 +196,8 @@ with tab_all:
     a, b, c = st.columns(3)
     j_m = a.selectbox("Carrefour · axe principal", J, index=0)
     j_c = b.selectbox("Carrefour · axe secondaire", J, index=1)
-    when = c.text_input(f"Heure à prévoir ({pipe.first_time:%Y-%m-%d} → {pipe.last_time:%Y-%m-%d})",
+    lo, hi = pipe.valid_range(j_m, j_c)
+    when = c.text_input(f"Heure à prévoir ({lo:%Y-%m-%d %H:%M} → {hi:%Y-%m-%d %H:%M})",
                         str(pipe.last_time))
     go = st.button("⚡ Lancer l'analyse", disabled=not (f_m and f_c))
     if not (f_m and f_c):
@@ -206,7 +207,11 @@ with tab_all:
             st.error("Choisissez deux carrefours différents.")
         else:
             with st.spinner("Analyse en cours — la première exécution entraîne le Random Forest…"):
-                r = pipe.run(Image.open(f_m).convert("RGB"), Image.open(f_c).convert("RGB"), j_m, j_c, when)
+                try:
+                    r = pipe.run(Image.open(f_m).convert("RGB"), Image.open(f_c).convert("RGB"), j_m, j_c, when)
+                except ValueError as e:
+                    st.error(str(e))
+                    st.stop()
 
             st.markdown('<h3><span class="step">01</span>DÉTECTION CNN</h3>', unsafe_allow_html=True)
             d1, d2 = st.columns(2)

@@ -123,6 +123,11 @@ class Pipeline:
                 "pcu": sum(PCU.get(c, 1.0) for c in cls) / n}
 
     # ---------------- LSTM
+    def valid_range(self, *junctions):
+        """(earliest, latest) forecast time for which every given junction has 48 h of history."""
+        first = max(self.series[j].index.min() for j in junctions) + pd.Timedelta(hours=LOOKBACK)
+        return first, self.last_time
+
     def forecast(self, junction, when):
         s = self.series[junction]
         s = s[s.index < when].iloc[-LOOKBACK:]
@@ -189,7 +194,14 @@ class Pipeline:
 
     # ---------------- full chain
     def run(self, img_main, img_cross, j_main, j_cross, when=None):
-        when = pd.Timestamp(when) if when else self.last_time
+        try:
+            when = pd.Timestamp(when) if when else self.last_time
+        except (ValueError, TypeError):
+            raise ValueError(f"Heure invalide : « {when} ». Format attendu : AAAA-MM-JJ HH:MM")
+        lo, hi = self.valid_range(j_main, j_cross)
+        if not lo <= when <= hi:
+            raise ValueError(f"Heure hors plage pour les carrefours {j_main} et {j_cross} : "
+                             f"choisissez entre {lo:%Y-%m-%d %H:%M} et {hi:%Y-%m-%d %H:%M}.")
         cm, cc = self.detect(img_main), self.detect(img_cross)
         sc = self.pair_scale(j_main, j_cross, mean_pcu=self.base_pcu())   # same scaling as the RF training
         fm, hist_m = self.forecast(j_main, when)
