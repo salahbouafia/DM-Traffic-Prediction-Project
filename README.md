@@ -18,9 +18,11 @@ Le notebook contient déjà toutes les sorties : il se lit directement sur GitHu
 2. Télécharger les deux jeux de données Kaggle et les mettre dans `DATA/` :
    - Traffic Prediction Dataset (fedesoriano) :
      https://www.kaggle.com/datasets/fedesoriano/traffic-prediction-dataset
+   placer le CSV du trafic dans: `data/Traffic Prediction Dataset/`
+
    - Traffic Vehicles Object Detection (saumyapatel) :
      https://www.kaggle.com/datasets/saumyapatel/traffic-vehicles-object-detection
-   Le CSV du trafic et le dossier `Traffic Dataset/` (avec `images/` et `labels/`,
+   placer dans le dossier `data/Traffic Vehicles Dataset/` (avec `images/` et `labels/`,
    sous-dossiers `train` et `val`) peuvent être décompressés ou encore en .zip.
 3. Lancer Jupyter DEPUIS le dossier du projet (le notebook utilise le dossier courant) :
    `jupyter notebook`, puis ouvrir `Traffic_CNN-RNN-RF.ipynb` et « Run All ».
