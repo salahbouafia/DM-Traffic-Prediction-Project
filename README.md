@@ -12,7 +12,30 @@ CNN (YOLOv8) + RNN (LSTM) + Random Forest, avec simulation du temps d'attente.
 
 Le notebook contient déjà toutes les sorties : il se lit directement sur GitHub.
 
-## Lancer le projet
+## Interface de détection (compter les véhicules sur une image)
+Une petite application de bureau (Tkinter) qui passe votre image dans le CNN YOLOv8 et affiche
+l'image avec les boîtes de détection, le nombre total de véhicules et le détail par type.
+Aucun jeu de données ni GPU n'est nécessaire : elle utilise `models/cnn_yolo_best.pt`.
+
+1. Ouvrir un terminal dans le dossier du projet.
+2. Créer et activer un environnement virtuel (une seule fois) :
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate          # Windows  (Linux/macOS : source .venv/bin/activate)
+   ```
+3. Installer les dépendances (une seule fois) :
+   ```
+   pip install -r requirement.txt
+   ```
+   Tkinter est fourni avec Python ; Pillow est installé avec `ultralytics`.
+4. Lancer l'interface :
+   ```
+   python app.py
+   ```
+5. Cliquer sur **« Choisir une image »**, sélectionner une photo (jpg, png, bmp, webp) :
+   le résultat s'affiche après quelques secondes.
+
+## Lancer le notebook complet (entraînement, RNN, Random Forest, simulation)
 1. Installer : `pip install -r requirements.txt`
    (sur GPU NVIDIA, installer d'abord torch depuis pytorch.org)
 2. Télécharger les deux jeux de données Kaggle et les mettre dans `DATA/` :
