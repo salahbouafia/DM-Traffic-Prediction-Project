@@ -13,7 +13,7 @@ CNN (YOLOv8) + RNN (LSTM) + Random Forest, avec simulation du temps d'attente.
 Le notebook contient déjà toutes les sorties : il se lit directement sur GitHub.
 
 ## Lancer le notebook complet (entraînement, RNN, Random Forest, simulation)
-1. Installer : `pip install -r requirements.txt`
+1. Installer : `pip install -r requirement.txt`
    (sur GPU NVIDIA, installer d'abord torch depuis pytorch.org)
 2. Télécharger les deux jeux de données Kaggle et les mettre dans `DATA/` :
    - Traffic Prediction Dataset (fedesoriano) :
@@ -25,7 +25,7 @@ Le notebook contient déjà toutes les sorties : il se lit directement sur GitHu
    placer dans le dossier `data/Traffic Vehicles Dataset/` (avec `images/` et `labels/`,
    sous-dossiers `train` et `val`) peuvent être décompressés ou encore en .zip.
 3. Lancer Jupyter DEPUIS le dossier du projet (le notebook utilise le dossier courant) :
-   `jupyter notebook`, puis ouvrir `Traffic_CNN-RNN-RF.ipynb` et « Run All ».
+   `jupyter notebook`, puis ouvrir `Traffic[CNN-RNN-RF].ipynb` et « Run All ».
 
 Aucun GPU n'est nécessaire : les modèles CNN et RNN déjà entraînés sont dans `models/`
 et sont réutilisés. Le Random Forest est réentraîné en quelques minutes.
